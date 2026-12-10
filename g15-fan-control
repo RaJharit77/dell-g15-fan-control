@@ -92,7 +92,10 @@ max_coretemp() {            # echo hottest coretemp in deg C
 gpu_temp() {
   [ "$CONTROL_GPU" = "1" ] || return 1
   command -v nvidia-smi >/dev/null 2>&1 || return 1
-  nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null | head -n1 | tr -d '[:space:]'
+  local raw
+  raw="$(nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null | head -n1 | tr -d '[:space:]')"
+  [[ "$raw" =~ ^[0-9]+(\.[0-9]+)?$ ]] || return 1   # vide/invalide -> pas de valeur GPU
+  echo "${raw%.*}"                                   # 47.56 -> 47
 }
 
 # interpolate CURVE "tempC:boost" (ascending) -> boost; clamp to endpoints
