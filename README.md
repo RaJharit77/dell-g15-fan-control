@@ -1,6 +1,6 @@
 # g15-fan-control
 
-Temperature-driven fan control for the **Dell G15 5530** (and other Dell G-series /
+Temperature-driven fan control for the **Dell G15 5511** (and other Dell G-series /
 Alienware laptops that expose the `alienware-wmi` AWCC interface) — using the
 kernel's native per-fan **boost**. No EC writes, no NoteBook FanControl.
 
